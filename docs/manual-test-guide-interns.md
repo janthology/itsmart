@@ -75,11 +75,15 @@ Use this table as the expected result for the tests in Parts 3 to 9. If a screen
 | Create asset | Yes | No button | No button |
 | Asset history and maintenance | Yes | Yes | Yes, only for assets assigned to them |
 | Tickets list | All tickets, My tickets | All tickets, My tickets | All tickets (read-only view), My tickets |
-| Ticket management (status, priority, type, assignee) | Yes | Yes (status, type, assignee) | No. Read-only on others' tickets |
+| Ticket management (status, priority, type, assignee) | Yes | Yes (status, type, assignee) | Read-only on others' tickets. On **own** tickets, may re-open a closed ticket only |
 | Users page (`/admin/users`) | Yes | Denied | Denied |
 | Audit log (`/admin/audit`) | Yes | Denied | Denied |
 | Reports | Inventory, History, Unassigned, Depreciation, Tickets, Performance, Satisfaction, User activity | Inventory, Tickets, Performance, Satisfaction | Tickets |
 | Profiles and names | All profiles visible | All profiles visible | All profiles visible |
+
+**Ticket status rule (confirmed by the owner):** only administrators and support staff change ticket status. A general user may re-open their own closed ticket and can set no other status.
+
+**Own account rule (confirmed by the owner):** an administrator can change only their own password. They cannot change their own role or status.
 
 **Visibility rule (decision 2026-11-24):** general users and support staff see all profiles, including names on tickets, comments and the support-staff list. Administrators and support staff see all assets. General users see only the assets assigned to them. Everyone can view all tickets. Administrators have full access.
 
@@ -230,8 +234,10 @@ Only on `[ITSMART TEST]` tickets, and only with owner approval.
 | TM-06 | Support **W** | Set status to resolved. | Saved. Auto-close note appears. |
 | TM-07 | Admin **W** | Close a ticket that still has an assignee. | Assignee is kept on the closed ticket. |
 | TM-08 | Support **W** | Reopen a resolved `[ITSMART TEST]` ticket by changing status to in progress. | Saved. |
-| TM-09 | General **W** | Open your own ticket and try the status control (if shown). | No status control, or the change is not accepted. Record what you see. |
+| TM-09 | General **W** | On your own **open** or **in progress** ticket, try to set the status to in progress, on hold, resolved or closed. | No status change is accepted. Record any status change that succeeds, as **F**. |
 | TM-10 | Admin, Support **W** | Two windows, same ticket: change status in window 1, then change it differently in window 2 without reloading. | Window 2 shows an error or a refresh prompt, not a silent overwrite. Use **Retry ticket refresh** if shown. |
+| TM-11 | General **W** | On your own **closed** `[ITSMART TEST]` ticket, re-open it. | Re-open accepted. The ticket leaves the closed state and shows in **My tickets** as not closed. |
+| TM-12 | General | On another person's closed ticket, look for a re-open option. | No re-open option. Read-only. |
 
 ### 6e. Comments and replies (W)
 
@@ -259,7 +265,8 @@ Only on `[ITSMART TEST]` tickets, and only with owner approval.
 | CA-01 | All | Open **Calendar**. | Today is selected. |
 | CA-02 | All | Click **Next 7 days**. | Overdue deadlines are listed first, each marked **Overdue**. |
 | CA-03 | All | Click a date with an item. | The items for that date appear. |
-| CA-04 | Admin, Support | Look for asset PM due dates. | Shown. Record whether overdue ones are marked. |
+| CA-04 | Admin, Support | Look for asset maintenance due dates that have passed. | Shown, and marked **Overdue**. |
+| CA-06 | General | Look for overdue maintenance on an asset assigned to you. | Shown and marked **Overdue**. Overdue maintenance on other people's assets is not shown. |
 | CA-05 | General | Look at the calendar. | Only items for your tickets and assets, per Part 2. Record anything else. |
 
 ---
@@ -295,7 +302,7 @@ Each report must match the role table in Part 2. For each downloadable report, r
 | UM-04 | Admin **W** | **Add new user** with a `[ITSMART TEST]` name and a test address controlled by the owner. Role: general user. | A one-time temporary password dialog appears once and can be copied. The user appears in the list. Do not record the password. |
 | UM-05 | Admin **W** | Reset the password for the `[ITSMART TEST]` user. | New one-time dialog appears. |
 | UM-06 | Admin **W** | Change the role of the `[ITSMART TEST]` user. | Toast says "Role updated". The list shows the new role. Change it back. |
-| UM-07 | Admin | Try to reset or change the role of your own account. | Record the result. The owner decides whether this should be blocked. |
+| UM-07 | Admin | On your own row in User Management, try to change your own role or status, and try to reset your own password from that page. | Not allowed. Your own password is changed only through **Change password** (see AU-08 to AU-10). Record any change that succeeds, as **F**. |
 | UM-08 | Admin | Open **Audit log** (`/admin/audit`). | Recent administrator actions listed, newest first. Previous and Older buttons work. |
 | UM-09 | Admin | Click **Refresh latest**. | List refreshes. |
 | UM-10 | Support, General | Open `/admin/audit` in the address bar. | Denied. |
