@@ -22,7 +22,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const distDir = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
-const assetsDir = join(distDir, "assets");
+// The build folder name comes from vite.config.ts (build.assetsDir), so read it
+// from index.html instead of assuming a name.
+let assetsDir = null;
 
 const BUDGETS = {
   entryGzipKb: 260,
@@ -35,10 +37,18 @@ const kb = (bytes) => bytes / 1024;
 let entryFile = null;
 try {
   const html = readFileSync(join(distDir, "index.html"), "utf8");
-  const match = html.match(/src="[^"]*\/assets\/([^"]+\.js)"/);
-  if (match) entryFile = match[1];
+  const match = html.match(/src="(?:[^"]*\/)?([^"/]+)\/([^"/]+\.js)"/);
+  if (match) {
+    assetsDir = join(distDir, match[1]);
+    entryFile = match[2];
+  }
 } catch {
   console.error("✗ dist/index.html not found — run the production build first.");
+  process.exit(1);
+}
+
+if (!assetsDir || !entryFile) {
+  console.error("✗ Could not find the entry script in dist/index.html.");
   process.exit(1);
 }
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
+import { takeSessionEndedMessage } from "@/lib/session-guard";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -165,6 +166,12 @@ export default function Login() {
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
+
+  // Show the one-time message left when the app ended a rejected session.
+  useEffect(() => {
+    const message = takeSessionEndedMessage();
+    if (message) setFormError(message);
+  }, []);
 
   // Prefill the last-used email (address only — never the password).
   useEffect(() => {

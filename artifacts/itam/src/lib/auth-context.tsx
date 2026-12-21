@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import { useLocation } from "wouter";
-import { supabase } from "./supabase";
+import { setSessionEndedHandler, supabase } from "./supabase";
+import { SESSION_ENDED_KEY } from "./session-guard";
 import type { UserProfile } from "./supabase-queries";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -144,8 +145,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
 
+    // Supabase rejected the signed-in session (401 on data, or the user lookup
+    // failed). End it locally so the app does not keep showing empty pages.
+    // The sign-in page shows a one-time message from SESSION_ENDED_KEY.
+    setSessionEndedHandler(() => {
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (!session || !mounted) return;
+        try { sessionStorage.setItem(SESSION_ENDED_KEY, '1'); } catch { /* the message is optional */ }
+        // Local scope: no request to the server, which is the one that just refused the session.
+        void supabase.auth.signOut({ scope: 'local' });
+      });
+    });
+
     return () => {
       mounted = false;
+      setSessionEndedHandler(null);
       subscription.unsubscribe();
       if (profileChannel) supabase.removeChannel(profileChannel);
     };
