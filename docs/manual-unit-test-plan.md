@@ -414,11 +414,11 @@ The rules below are the owner's decisions of 2026-10-28 (section 16). Where the 
 | In progress | Resolved | Yes | Yes | No |
 | On hold | In progress | Yes | Yes | No |
 | On hold | Open | Yes | No | No |
-| Resolved | In progress (re-open) | Yes | Yes | Yes, re-open only; assigned to the support staff who resolved it (16.5) |
-| Resolved | Closed | Yes | Yes | No |
+| Resolved | In progress (re-open) | Yes | Yes | Yes, own ticket; assignee kept (16.1, 16.5) |
+| Resolved | Closed | Yes | Yes | Yes, own ticket (16.1) |
 | Closed | (any) | No | No | No |
 
-**Re-open rule (owner decision, 2026-10-28):** only a resolved ticket can be re-opened. A closed ticket cannot be re-opened by anyone. A general user who re-opens their own resolved ticket: the status becomes In progress, and the ticket is assigned to the support staff who resolved it.
+**Owner decisions (2026-10-28):** only a resolved ticket can be re-opened. A closed ticket cannot be re-opened by anyone. A general user may move their own resolved ticket to In progress (re-open) or to Closed, and no other status. Re-opening and closing keep the assignee, for every role.
 
 Remarks are required for changes to On hold, Resolved and Closed.
 
@@ -434,9 +434,11 @@ Remarks are required for changes to On hold, Resolved and Closed.
 | WF-08 | C | Admin **W6** | On `[ITSMART TEST] Critical outage 01`, change In progress to Open. | Changed. Assignee cleared if the ticket goes to Open. | |
 | WF-09 | C | Admin **W6** | From Open, change to Closed with remarks. | Closed. | |
 | WF-10 | H | Admin **W6** | On a closed test ticket, look at the status options. | No status change is offered. Closed tickets cannot be re-opened (16.2). | |
-| WF-11 | C | General **W5** | On your own **resolved** test ticket, open the status list. | Only In progress is offered (re-open). Closed is not offered. Build may also offer Closed (16.1). Record what you see. | |
+| WF-11 | C | General **W5** | On your own **resolved** test ticket, open the status list. | In progress and Closed are offered. No other status. | |
 | WF-12 | C | General | On your own **closed** test ticket, look for a re-open control. | None. Closed tickets cannot be re-opened (16.2). Read-only. | |
-| WF-13 | C | General **W5** | Re-open your own resolved test ticket from WF-11, to In progress. | Status In progress. Ticket assigned to the support staff who resolved it (write the name; see 16.5). Shows as in progress in **My tickets**. | |
+| WF-13 | C | General **W5** | Note the assignee name on your resolved test ticket from WF-11. Re-open it to In progress. | Status In progress. The same assignee name is still shown. Shows as in progress in **My tickets**. | |
+| WF-13A | C | General **W5** | On a second resolved test ticket of yours, change status to Closed, with remarks `[ITSMART TEST] close 01`. | Closed. Assignee name kept on the closed ticket (16.1). | |
+| WF-13B | C | Admin, Support **W6** | Note the assignee on a resolved test ticket that has one. Re-open it to In progress. | In progress. The assignee is unchanged (16.5). | |
 | WF-14 | C | General | On another person's ticket, look for any status control. | None. Read-only. | |
 | WF-15 | H | Admin, Support **W6** | Open a test ticket in two private windows (one as admin, one as support). Change status in window 1. In window 2 (not refreshed), change the status differently. | Window 2 shows an error or a refresh prompt. Nothing is overwritten silently. | |
 | WF-16 | H | Admin, Support | After WF-15, use **Retry ticket refresh** (if shown). | Current status shows in both windows. | |
@@ -634,37 +636,35 @@ Deleting users is not part of this plan. There is no delete step.
 
 ---
 
-## 16. Known differences and owner decisions
+## 16. Owner decisions and build check
 
-Decisions below were given by the owner on 2026-10-28, except 16.5, which is still open. Where the current build differs from a decision, the test records **F** with the note "16.x".
+The owner decided the items below on 2026-10-28. Each was checked against the current source and the live database (read-only) on 2026-10-28. If a test fails against one of these decisions, record **F** with the note "16.x". Such a failure is a defect.
 
-### 16.1 General user and re-opening tickets (decided)
+### 16.1 General user on a resolved ticket (decided)
 
-- **Decision:** only a resolved ticket can be re-opened. A general user who re-opens their own resolved ticket: the status becomes **In progress**, and the ticket is assigned to the support staff who resolved it. A general user can set no other status.
-- **Build differences still open (build change needed, not made):**
-  - A general user can move a resolved ticket to **Closed**. The decision does not allow this.
-  - Re-open does not assign the ticket to the resolving staff member. The build keeps the current assignee. See 16.5.
+- **Decision:** a general user may move their own **resolved** ticket to **In progress** (re-open) or to **Closed**. No other status change. Re-opening and closing keep the assignee.
+- **Build:** matches. The status list offers In progress and Closed on a resolved ticket for a general user. The database guard (`guard_ticket_update`) allows the same two moves and blocks any change to the assignee.
 
 ### 16.2 Closed tickets (decided)
 
 - **Decision:** a closed ticket cannot be re-opened by anyone (administrator, support staff or general user).
-- The build matches: no status change is offered on a closed ticket.
+- **Build:** matches. No status change is offered on a closed ticket.
 
 ### 16.3 Support and On hold (decided)
 
 - **Decision:** only administrators can move **On hold** to **Open**. Support staff cannot.
-- The build matches.
+- **Build:** matches.
 
 ### 16.4 Test expectations
 
-- Sections 8.4 and 8.5 follow the decisions above. Expected failures until the build changes: WF-11 (Closed offered to a general user) and WF-13 (assignee not set to the resolving staff member).
-- The intern guide (`docs/manual-test-guide-interns.md`) has been updated to match: TM-11 now tests a resolved ticket, and TM-12 checks that a closed ticket has no re-open option.
+- Sections 8.4 and 8.5 follow the decisions above. No build change was found necessary for them.
+- The intern guide (`docs/manual-test-guide-interns.md`) is updated to match: TM-08 and TM-11 check the assignee after re-open, TM-12 checks that a closed ticket has no re-open option, and TM-13 covers a general user closing their own resolved ticket.
 
-### 16.5 Who counts as "the support staff that resolved it" (decision needed)
+### 16.5 Assignee on re-open and close (decided, one edge case open)
 
-- The database stores no record of who resolved a ticket. The build keeps the current assignee when a ticket is resolved.
-- Decide: (a) the assignee at the time of resolution (use the existing assignee field); or (b) add a field that records the resolver.
-- Also decide whether the same assignment applies when an administrator or support staff member re-opens a resolved ticket. The owner's decision names only the general user.
+- **Decision:** re-opening and closing keep the existing assignee, for every role. Re-opening by an administrator or support staff member follows the same rule.
+- **Build:** matches. The status change does not send an assignee, and the database function keeps the current assignee unless one is sent. The database does not record who resolved a ticket, so none is needed.
+- **Not covered by the decision:** a ticket that was resolved with no assignee. Expected by default: it stays unassigned after re-open. The owner should confirm this.
 
 ---
 
@@ -707,7 +707,7 @@ List every `[ITSMART TEST]` record from the record log (1.2): type, name, ID or 
 
 The plan is complete when:
 - every test has a result (P, F, B or N/A) with a reason for B and N/A;
-- no critical (C) test is F or B. The only exception is a failure that is solely the build differing from a section 16 decision (16.1 build differences, 16.5), and the owner has accepted it or ordered the fix;
+- no critical (C) test is F or B. Any failure against a section 16 decision is a defect and must be fixed or accepted by the owner;
 - there are no open blockers;
 - no major defect remains without the owner's accepted workaround;
 - the record log is complete and sent to the owner.
