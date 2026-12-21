@@ -75,13 +75,13 @@ Use this table as the expected result for the tests in Parts 3 to 9. If a screen
 | Create asset | Yes | No button | No button |
 | Asset history and maintenance | Yes | Yes | Yes, only for assets assigned to them |
 | Tickets list | All tickets, My tickets | All tickets, My tickets | All tickets (read-only view), My tickets |
-| Ticket management (status, priority, type, assignee) | Yes | Yes (status, type, assignee) | Read-only on others' tickets. On **own** tickets, may re-open a closed ticket only |
+| Ticket management (status, priority, type, assignee) | Yes | Yes (status, type, assignee) | Read-only on others' tickets. On **own** tickets, may re-open a resolved ticket only (to In progress) |
 | Users page (`/admin/users`) | Yes | Denied | Denied |
 | Audit log (`/admin/audit`) | Yes | Denied | Denied |
 | Reports | Inventory, History, Unassigned, Depreciation, Tickets, Performance, Satisfaction, User activity | Inventory, Tickets, Performance, Satisfaction | Tickets |
 | Profiles and names | All profiles visible | All profiles visible | All profiles visible |
 
-**Ticket status rule (confirmed by the owner):** only administrators and support staff change ticket status. A general user may re-open their own closed ticket and can set no other status.
+**Ticket status rule (confirmed by the owner):** only administrators and support staff change ticket status. Only a resolved ticket can be re-opened, and no ticket can be re-opened once closed. A general user may re-open their own resolved ticket: the status becomes In progress and the ticket is assigned to the support staff who resolved it. A general user can set no other status.
 
 **Own account rule (confirmed by the owner):** an administrator can change only their own password. They cannot change their own role or status.
 
@@ -236,8 +236,8 @@ Only on `[ITSMART TEST]` tickets, and only with owner approval.
 | TM-08 | Support **W** | Reopen a resolved `[ITSMART TEST]` ticket by changing status to in progress. | Saved. |
 | TM-09 | General **W** | On your own **open** or **in progress** ticket, try to set the status to in progress, on hold, resolved or closed. | No status change is accepted. Record any status change that succeeds, as **F**. |
 | TM-10 | Admin, Support **W** | Two windows, same ticket: change status in window 1, then change it differently in window 2 without reloading. | Window 2 shows an error or a refresh prompt, not a silent overwrite. Use **Retry ticket refresh** if shown. |
-| TM-11 | General **W** | On your own **closed** `[ITSMART TEST]` ticket, re-open it. | Re-open accepted. The ticket leaves the closed state and shows in **My tickets** as not closed. |
-| TM-12 | General | On another person's closed ticket, look for a re-open option. | No re-open option. Read-only. |
+| TM-11 | General **W** | On your own **resolved** `[ITSMART TEST]` ticket, re-open it. | Status is In progress. The ticket is assigned to the support staff who resolved it (write the name). Shows in **My tickets** as in progress. |
+| TM-12 | General | On your own **closed** `[ITSMART TEST]` ticket, look for a re-open option. | No re-open option. Closed tickets cannot be re-opened. Read-only. |
 
 ### 6e. Comments and replies (W)
 

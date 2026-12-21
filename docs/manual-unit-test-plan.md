@@ -401,7 +401,7 @@ Click **Create support ticket** (or **Create ticket** if the list is empty).
 
 ### 8.4 Status workflow (W6 for support and admin; W5 for general user)
 
-The client rules below are the allowed status changes. Expected results follow the owner's rule (section 16.1 lists where the current build differs).
+The rules below are the owner's decisions of 2026-10-28 (section 16). Where the current build differs, the test records **F** and cites the section 16 item.
 
 **Allowed changes by role (owner rule and build behaviour):**
 
@@ -414,9 +414,11 @@ The client rules below are the allowed status changes. Expected results follow t
 | In progress | Resolved | Yes | Yes | No |
 | On hold | In progress | Yes | Yes | No |
 | On hold | Open | Yes | No | No |
-| Resolved | In progress | Yes | Yes | No (16.1) |
-| Resolved | Closed | Yes | Yes | No (16.1) |
-| Closed | (any) | No (16.2) | No (16.2) | Re-open own closed ticket: Yes (owner rule, 16.1) |
+| Resolved | In progress (re-open) | Yes | Yes | Yes, re-open only; assigned to the support staff who resolved it (16.5) |
+| Resolved | Closed | Yes | Yes | No |
+| Closed | (any) | No | No | No |
+
+**Re-open rule (owner decision, 2026-10-28):** only a resolved ticket can be re-opened. A closed ticket cannot be re-opened by anyone. A general user who re-opens their own resolved ticket: the status becomes In progress, and the ticket is assigned to the support staff who resolved it.
 
 Remarks are required for changes to On hold, Resolved and Closed.
 
@@ -425,16 +427,16 @@ Remarks are required for changes to On hold, Resolved and Closed.
 | WF-01 | C | Support **W6** | On `[ITSMART TEST] Printer offline 01` (open), click status In progress. | Status changed. Toast confirms. | |
 | WF-02 | C | Support **W6** | Change it to On hold. Leave the remarks empty. | Remarks required. Not changed. | |
 | WF-03 | C | Support **W6** | Change to On hold with remarks `[ITSMART TEST] remarks 01`. | Status On hold. | |
-| WF-04 | C | Support **W6** | From On hold, try to change to Open. | Not offered (support can only go back to In progress). Record what the list shows. | |
+| WF-04 | C | Support **W6** | From On hold, open the status list. | Open is not offered. Only In progress is listed (16.3). | |
 | WF-05 | C | Support **W6** | From On hold, change to In progress. | Changed. | |
 | WF-06 | C | Support **W6** | Change to Resolved with remarks. | Resolved. Auto-close note shown. | |
 | WF-07 | C | Support **W6** | From Resolved, change to Closed with remarks. | Closed. | |
 | WF-08 | C | Admin **W6** | On `[ITSMART TEST] Critical outage 01`, change In progress to Open. | Changed. Assignee cleared if the ticket goes to Open. | |
 | WF-09 | C | Admin **W6** | From Open, change to Closed with remarks. | Closed. | |
-| WF-10 | H | Admin **W6** | On a closed test ticket, look at the status options. | No status change is offered. Record what you see (16.2). | |
-| WF-11 | C | General **W5** | On your own **resolved** test ticket, look for a status control. | Owner rule: no control to change status. Build may offer In progress or Closed (16.1). Record which. | |
-| WF-12 | C | General **W5** | On your own **closed** test ticket, look for a re-open control. | Owner rule: a re-open control is shown. Record what you see (16.1). | |
-| WF-13 | C | General **W5** | Re-open the closed test ticket (if available). | Owner rule: re-open is accepted, and the ticket shows as not closed in **My tickets**. Record the new status. | |
+| WF-10 | H | Admin **W6** | On a closed test ticket, look at the status options. | No status change is offered. Closed tickets cannot be re-opened (16.2). | |
+| WF-11 | C | General **W5** | On your own **resolved** test ticket, open the status list. | Only In progress is offered (re-open). Closed is not offered. Build may also offer Closed (16.1). Record what you see. | |
+| WF-12 | C | General | On your own **closed** test ticket, look for a re-open control. | None. Closed tickets cannot be re-opened (16.2). Read-only. | |
+| WF-13 | C | General **W5** | Re-open your own resolved test ticket from WF-11, to In progress. | Status In progress. Ticket assigned to the support staff who resolved it (write the name; see 16.5). Shows as in progress in **My tickets**. | |
 | WF-14 | C | General | On another person's ticket, look for any status control. | None. Read-only. | |
 | WF-15 | H | Admin, Support **W6** | Open a test ticket in two private windows (one as admin, one as support). Change status in window 1. In window 2 (not refreshed), change the status differently. | Window 2 shows an error or a refresh prompt. Nothing is overwritten silently. | |
 | WF-16 | H | Admin, Support | After WF-15, use **Retry ticket refresh** (if shown). | Current status shows in both windows. | |
@@ -632,30 +634,37 @@ Deleting users is not part of this plan. There is no delete step.
 
 ---
 
-## 16. Known differences and open questions for the owner
+## 16. Known differences and owner decisions
 
-These differences were found by reading the current build's ticket rules. They must be decided before the owner signs off. The tests in section 8.4 follow the owner's rules. A test that fails because of one of these items is recorded as **F** with the note "16.x", not as a tester error.
+Decisions below were given by the owner on 2026-10-28, except 16.5, which is still open. Where the current build differs from a decision, the test records **F** with the note "16.x".
 
-### 16.1 General user and re-opening tickets (decision needed)
+### 16.1 General user and re-opening tickets (decided)
 
-- **Owner rule (2026-11-24):** a general user may re-open their own closed ticket and may set no other status.
-- **Current build:** a general user can act only on their own **resolved** tickets (move to In progress, or to Closed). A closed ticket has no status change available to a general user.
-- Decide: (a) keep the owner rule and change the build; or (b) change the rule to match the build. Also decide which status a re-opened ticket should go to (Open or In progress).
+- **Decision:** only a resolved ticket can be re-opened. A general user who re-opens their own resolved ticket: the status becomes **In progress**, and the ticket is assigned to the support staff who resolved it. A general user can set no other status.
+- **Build differences still open (build change needed, not made):**
+  - A general user can move a resolved ticket to **Closed**. The decision does not allow this.
+  - Re-open does not assign the ticket to the resolving staff member. The build keeps the current assignee. See 16.5.
 
-### 16.2 Closed tickets for administrators and support (decision needed)
+### 16.2 Closed tickets (decided)
 
-- The current build offers **no** status change on a closed ticket for administrators or support staff.
-- Decide whether administrators should be able to re-open a closed ticket, and to what status.
+- **Decision:** a closed ticket cannot be re-opened by anyone (administrator, support staff or general user).
+- The build matches: no status change is offered on a closed ticket.
 
-### 16.3 Support and On hold (decision needed)
+### 16.3 Support and On hold (decided)
 
-- The current build lets an administrator move On hold to Open, but not support staff.
-- Decide whether support should have the same option.
+- **Decision:** only administrators can move **On hold** to **Open**. Support staff cannot.
+- The build matches.
 
 ### 16.4 Test expectations
 
-- Sections 8.4 and 8.5 are written for the owner's rules. Until the owner decides 16.1 to 16.3, WF-11 to WF-13 and WF-10 may record **F**. That is expected.
-- The earlier intern guide (`docs/manual-test-guide-interns.md`, TM-11) expects re-opening a closed ticket to succeed. That matches the owner rule, not the current build. This plan supersedes it.
+- Sections 8.4 and 8.5 follow the decisions above. Expected failures until the build changes: WF-11 (Closed offered to a general user) and WF-13 (assignee not set to the resolving staff member).
+- The intern guide (`docs/manual-test-guide-interns.md`) has been updated to match: TM-11 now tests a resolved ticket, and TM-12 checks that a closed ticket has no re-open option.
+
+### 16.5 Who counts as "the support staff that resolved it" (decision needed)
+
+- The database stores no record of who resolved a ticket. The build keeps the current assignee when a ticket is resolved.
+- Decide: (a) the assignee at the time of resolution (use the existing assignee field); or (b) add a field that records the resolver.
+- Also decide whether the same assignment applies when an administrator or support staff member re-opens a resolved ticket. The owner's decision names only the general user.
 
 ---
 
@@ -698,7 +707,7 @@ List every `[ITSMART TEST]` record from the record log (1.2): type, name, ID or 
 
 The plan is complete when:
 - every test has a result (P, F, B or N/A) with a reason for B and N/A;
-- no critical (C) test is F or B, except where section 16 applies and the owner has decided;
+- no critical (C) test is F or B. The only exception is a failure that is solely the build differing from a section 16 decision (16.1 build differences, 16.5), and the owner has accepted it or ordered the fix;
 - there are no open blockers;
 - no major defect remains without the owner's accepted workaround;
 - the record log is complete and sent to the owner.
