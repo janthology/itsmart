@@ -439,6 +439,7 @@ Remarks are required for changes to On hold, Resolved and Closed.
 | WF-13 | C | General **W5** | Note the assignee name on your resolved test ticket from WF-11. Re-open it to In progress. | Status In progress. The same assignee name is still shown. Shows as in progress in **My tickets**. | |
 | WF-13A | C | General **W5** | On a second resolved test ticket of yours, change status to Closed, with remarks `[ITSMART TEST] close 01`. | Closed. Assignee name kept on the closed ticket (16.1). | |
 | WF-13B | C | Admin, Support **W6** | Note the assignee on a resolved test ticket that has one. Re-open it to In progress. | In progress. The assignee is unchanged (16.5). | |
+| WF-13C | H | Admin, Support **W6** | Resolve a test ticket that has no assignee, then re-open it to In progress. | In progress. Still unassigned (16.5). | |
 | WF-14 | C | General | On another person's ticket, look for any status control. | None. Read-only. | |
 | WF-15 | H | Admin, Support **W6** | Open a test ticket in two private windows (one as admin, one as support). Change status in window 1. In window 2 (not refreshed), change the status differently. | Window 2 shows an error or a refresh prompt. Nothing is overwritten silently. | |
 | WF-16 | H | Admin, Support | After WF-15, use **Retry ticket refresh** (if shown). | Current status shows in both windows. | |
@@ -660,11 +661,11 @@ The owner decided the items below on 2026-10-28. Each was checked against the cu
 - Sections 8.4 and 8.5 follow the decisions above. No build change was found necessary for them.
 - The intern guide (`docs/manual-test-guide-interns.md`) is updated to match: TM-08 and TM-11 check the assignee after re-open, TM-12 checks that a closed ticket has no re-open option, and TM-13 covers a general user closing their own resolved ticket.
 
-### 16.5 Assignee on re-open and close (decided, one edge case open)
+### 16.5 Assignee on re-open and close (decided)
 
 - **Decision:** re-opening and closing keep the existing assignee, for every role. Re-opening by an administrator or support staff member follows the same rule.
 - **Build:** matches. The status change does not send an assignee, and the database function keeps the current assignee unless one is sent. The database does not record who resolved a ticket, so none is needed.
-- **Not covered by the decision:** a ticket that was resolved with no assignee. Expected by default: it stays unassigned after re-open. The owner should confirm this.
+- **Ticket resolved with no assignee:** it stays unassigned after re-open (owner decision, 2026-10-28).
 
 ---
 
