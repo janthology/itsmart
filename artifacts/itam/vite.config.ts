@@ -19,6 +19,9 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
+    // Not "assets": the app has an /assets page, and the host serves the
+    // build folder of the same name for that URL on a full page load.
+    assetsDir: "static",
   },
   server: {
     port: Number(process.env.PORT ?? 5173),
