@@ -81,7 +81,7 @@ export function UserDetailPanel({
     <div className="flex h-full flex-col rounded-2xl border border-primary/10 bg-card p-6 shadow-sm dark:border-white/10 dark:bg-card/80">
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
         <Avatar className="h-16 w-16 ring-4 ring-primary/10 dark:ring-primary/25">
-          <AvatarFallback className="bg-primary/10 text-primary text-xl font-bold dark:bg-primary/20 dark:text-primary-foreground">
+          <AvatarFallback className="bg-primary/10 text-primary text-xl font-bold dark:bg-primary/20 dark:text-primary">
             {user.fullName.charAt(0)}
           </AvatarFallback>
         </Avatar>
@@ -104,7 +104,7 @@ export function UserDetailPanel({
             <Mail className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{user.email}</span>
           </p>
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/[0.08] px-3 py-1 text-xs font-medium text-primary ring-1 ring-primary/15 capitalize dark:bg-primary/15 dark:text-primary-foreground dark:ring-primary/25">
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/[0.08] px-3 py-1 text-xs font-medium text-primary ring-1 ring-primary/15 capitalize dark:bg-primary/15 dark:text-primary dark:ring-primary/25">
             <RoleIcon role={user.role} className="h-3.5 w-3.5" />
             {roleLabel(user.role)}
           </span>
@@ -179,7 +179,7 @@ export function UserDetailPanel({
             </Button>
             <Button
               variant="outline"
-              className="min-w-[140px] flex-1 gap-2 rounded-xl border-primary/25 text-primary hover:bg-primary/10 dark:border-primary/40 dark:text-primary-foreground dark:hover:bg-primary/15"
+              className="min-w-[140px] flex-1 gap-2 rounded-xl border-primary/25 text-primary hover:bg-primary/10 dark:border-primary/40 dark:text-primary dark:hover:bg-primary/15"
               disabled={resetting}
               onClick={() => setResetOpen(true)}
             >

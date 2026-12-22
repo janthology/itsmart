@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import { clearTicketReview, readTicketReview, saveTicketReview, type TicketAction } from "@/lib/ticket-change-review";
 import { TICKET_STATUS_LABEL as STATUS_LABEL, TICKET_PRIORITY_LABEL as PRIORITY_LABEL } from "@/lib/labels";
 import { useRoute, Link } from "wouter";
@@ -350,7 +351,8 @@ export default function TicketDetail() {
 
   return (
     <AppLayout>
-      <div className="print-area">
+      {createPortal(
+        <div className="print-area">
         <TicketPrintView
           ticketNumber={(ticket as any).ticketNumber ?? ticket.id.substring(0, 8)}
           title={ticket.title}
@@ -363,7 +365,9 @@ export default function TicketDetail() {
           comments={ticket.comments}
           printedAt={printedAt}
         />
-      </div>
+        </div>,
+        document.body,
+      )}
       <div className="space-y-6 max-w-6xl mx-auto">
         <Link
           href="/tickets"

@@ -373,18 +373,15 @@
 }
 
 @media print {
-  body * {
-    visibility: hidden;
-  }
-  .print-area,
-  .print-area * {
-    visibility: visible;
+  /* The print views are portalled to <body>. Hide the rest of the app with
+     display:none so its layout takes no page space (visibility:hidden still did,
+     which produced blank pages). */
+  body > *:not(.print-area) {
+    display: none !important;
   }
   .print-area {
     display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: static;
     width: 100%;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;

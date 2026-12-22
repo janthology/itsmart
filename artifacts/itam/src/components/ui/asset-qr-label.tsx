@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QrCode, Printer } from "lucide-react";
+import { createPortal } from "react-dom";
+import { assetQrPayload } from "@/lib/asset-qr";
 
 interface AssetQRLabelProps {
   assetTag: string;
@@ -15,8 +17,9 @@ export function AssetQRLabel({ assetTag, assetName, category, location, serialNu
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
 
-  // QR encodes the asset tag — scannable to look up the asset
-  const qrValue = `ASSET:${assetTag}`;
+  // The QR holds the asset number, name and type as plain text, so any phone
+  // scanner shows them without signing in.
+  const qrValue = assetQrPayload({ assetTag, assetName, category });
 
   useEffect(() => {
     // The qrcode library is only needed here, so it loads on demand
@@ -27,6 +30,7 @@ export function AssetQRLabel({ assetTag, assetName, category, location, serialNu
         QRCode.toDataURL(qrValue, {
           width: 160,
           margin: 1,
+          errorCorrectionLevel: "M",
           color: { dark: "#355872", light: "#ffffff" },
         })
       )
@@ -44,6 +48,7 @@ export function AssetQRLabel({ assetTag, assetName, category, location, serialNu
 
   return (
     <>
+      {createPortal(
       <div className="print-area">
         <div style={{ display: "flex", justifyContent: "center", padding: 0, fontFamily: "Arial, sans-serif", background: "#fff" }}>
           <div style={{ border: "2px solid #355872", borderRadius: 0, padding: 20, width: 280, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
@@ -76,7 +81,9 @@ export function AssetQRLabel({ assetTag, assetName, category, location, serialNu
             </div>
           </div>
         </div>
-      </div>
+      </div>,
+      document.body,
+      )}
     <Card className="border-border/50 shadow-lg shadow-black/5 rounded-2xl">
       <CardHeader className="border-b border-border/50 py-4 px-6">
         <CardTitle className="text-base font-display flex items-center gap-2">
